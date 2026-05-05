@@ -1,0 +1,189 @@
+Here are **important viva / exam questions with answers** for the case study:
+👉 *Amazon EC2 (Elastic Compute Cloud) – AWS Web Service*
+
+---
+
+# ☁️ 📌 Amazon EC2 – Case Study Viva Questions
+
+---
+
+## ❓ 1. What is Amazon EC2?
+
+✔ Amazon EC2 (Elastic Compute Cloud) is a cloud service by AWS that provides **virtual servers (called instances)** to run applications.
+
+👉 You can rent computing power instead of buying physical servers.
+
+---
+
+## ❓ 2. Why is EC2 used?
+
+✔ Used to:
+
+* Host web applications
+* Run backend servers
+* Store and process data
+* Deploy scalable applications
+
+---
+
+## ❓ 3. What is an EC2 instance?
+
+✔ An EC2 instance is a **virtual machine in the cloud** that you can configure with CPU, RAM, storage, and OS.
+
+---
+
+## ❓ 4. What are the benefits of EC2?
+
+✔ Key benefits:
+
+* Pay only for what you use
+* Highly scalable
+* Secure
+* Flexible configuration
+* Easy deployment
+
+---
+
+## ❓ 5. What is scalability in EC2?
+
+✔ Ability to increase or decrease resources automatically based on demand.
+
+---
+
+## ❓ 6. What is Amazon Machine Image (AMI)?
+
+✔ AMI is a template used to launch EC2 instances.
+It contains:
+
+* Operating system
+* Software
+* Configurations
+
+---
+
+## ❓ 7. What are EC2 instance types?
+
+✔ Different performance categories:
+
+* General purpose
+* Compute optimized
+* Memory optimized
+* Storage optimized
+
+---
+
+## ❓ 8. What is security group in EC2?
+
+✔ A virtual firewall that controls:
+
+* Inbound traffic (incoming)
+* Outbound traffic (outgoing)
+
+---
+
+## ❓ 9. What is key pair in EC2?
+
+✔ Used for secure login:
+
+* Private key (.pem)
+* Public key stored in AWS
+
+---
+
+## ❓ 10. Difference between EC2 and traditional servers?
+
+| EC2            | Traditional Server  |
+| -------------- | ------------------- |
+| Cloud-based    | Physical machine    |
+| Pay per use    | Fixed cost          |
+| Scalable       | Limited scalability |
+| Managed by AWS | Self-managed        |
+
+---
+
+## ❓ 11. What is Elastic Load Balancer (ELB)?
+
+✔ Distributes incoming traffic across multiple EC2 instances.
+
+---
+
+## ❓ 12. What is Auto Scaling?
+
+✔ Automatically increases or decreases EC2 instances based on demand.
+
+---
+
+## ❓ 13. Is EC2 IaaS, PaaS, or SaaS?
+
+✔ EC2 is **IaaS (Infrastructure as a Service)**
+
+---
+
+## ❓ 14. What OS can run on EC2?
+
+✔ Linux, Ubuntu, Windows, Amazon Linux, etc.
+
+---
+
+## ❓ 15. What is stopping and terminating EC2?
+
+* Stop → instance paused (no billing for compute)
+* Terminate → instance deleted permanently
+
+---
+
+## ❓ 16. What is Elastic IP?
+
+✔ A static public IP address that does not change.
+
+---
+
+## ❓ 17. Real-life use of EC2?
+
+✔ Examples:
+
+* Netflix streaming backend
+* E-commerce websites
+* Banking systems
+* AI/ML model deployment
+
+---
+
+## ❓ 18. Why is EC2 called elastic?
+
+✔ Because resources can **scale up and down easily**
+
+---
+
+## ❓ 19. What is region and availability zone?
+
+* Region → geographical location (e.g., Mumbai)
+* AZ → data centers inside region
+
+---
+
+## ❓ 20. What is pricing model of EC2?
+
+✔ Pay-as-you-go:
+
+* On-demand
+* Reserved instances
+* Spot instances
+
+---
+
+# 🏆 FINAL VIVA LINE (IMPORTANT)
+
+👉 “Amazon EC2 is a scalable cloud computing service that provides virtual servers to run applications with flexible pricing and high availability.”
+
+---
+
+# ⚡ If you want extra marks:
+
+I can also give:
+✔ Short case study write-up (for exam sheet)
+✔ Diagram of EC2 architecture
+✔ AWS vs Google Cloud comparison
+✔ Real-world example answer
+
+Just tell 👍

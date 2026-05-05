@@ -1,0 +1,542 @@
+Alright — here’s a **clean, line-by-line explanation** you can literally *read and explain in viva* without confusion.
+
+---
+
+# 👑 📌 LINE-BY-LINE EXPLANATION
+
+---
+
+## 🔹 Header + Namespace
+
+```cpp
+#include <iostream>
+using namespace std;
+```
+
+👉 `#include <iostream>`
+
+* Used for input/output
+* Gives `cin` and `cout`
+
+👉 `using namespace std;`
+
+* So we don’t have to write `std::cout`, `std::cin`
+
+---
+
+## 🔹 Global Variables
+
+```cpp
+int N;
+int board[20][20];
+```
+
+👉 `int N;`
+
+* Stores number of queens (user input)
+
+👉 `int board[20][20];`
+
+* 2D array representing chessboard
+* Max size = 20×20
+* `1` → Queen placed
+* `0` → Empty cell
+
+---
+
+# 🔹 printSolution() Function
+
+```cpp
+void printSolution() {
+```
+
+👉 Function to display final board
+
+---
+
+```cpp
+cout << "\nSolution:\n";
+```
+
+👉 Prints heading
+
+---
+
+```cpp
+for (int i = 0; i < N; i++) {
+```
+
+👉 Loop through rows
+
+---
+
+```cpp
+for (int j = 0; j < N; j++) {
+```
+
+👉 Loop through columns
+
+---
+
+```cpp
+if (board[i][j] == 1)
+    cout << "Q ";
+else
+    cout << "- ";
+```
+
+👉 If value = 1 → print **Q**
+👉 Else → print **-**
+
+---
+
+```cpp
+cout << endl;
+```
+
+👉 Move to next row
+
+---
+
+```cpp
+}
+```
+
+👉 End of loops
+
+---
+
+# 🔹 isSafe() Function
+
+```cpp
+bool isSafe(int row, int col) {
+```
+
+👉 Checks if queen placement is valid
+
+---
+
+## ✔ Column Check
+
+```cpp
+for (int i = 0; i < row; i++)
+    if (board[i][col])
+        return false;
+```
+
+👉 Check same column above
+👉 If queen exists → not safe
+
+---
+
+## ✔ Left Diagonal
+
+```cpp
+for (int i=row, j=col; i>=0 && j>=0; i--, j--)
+    if (board[i][j])
+        return false;
+```
+
+👉 Move diagonally left-up
+👉 If queen found → not safe
+
+---
+
+## ✔ Right Diagonal
+
+```cpp
+for (int i=row, j=col; i>=0 && j<N; i--, j++)
+    if (board[i][j])
+        return false;
+```
+
+👉 Move diagonally right-up
+👉 If queen found → not safe
+
+---
+
+```cpp
+return true;
+```
+
+👉 If no conflict → safe position
+
+---
+
+# 🔹 solveNQ() Function (Backtracking)
+
+```cpp
+bool solveNQ(int row) {
+```
+
+👉 Main recursive function
+
+---
+
+```cpp
+if (row == N)
+    return true;
+```
+
+👉 Base case:
+
+* All queens placed successfully
+
+---
+
+```cpp
+for (int col = 0; col < N; col++) {
+```
+
+👉 Try placing queen in each column
+
+---
+
+```cpp
+if (isSafe(row, col)) {
+```
+
+👉 Check if position is safe
+
+---
+
+```cpp
+board[row][col] = 1;
+```
+
+👉 Place queen
+
+---
+
+```cpp
+if (solveNQ(row + 1))
+    return true;
+```
+
+👉 Move to next row
+👉 If solution found → return true
+
+---
+
+```cpp
+board[row][col] = 0;
+```
+
+👉 Backtracking step
+👉 Remove queen if wrong path
+
+---
+
+```cpp
+}
+```
+
+👉 End if
+
+---
+
+```cpp
+}
+```
+
+👉 End for loop
+
+---
+
+```cpp
+return false;
+```
+
+👉 No valid position found → go back
+
+---
+
+# 🔹 main() Function
+
+```cpp
+int main() {
+```
+
+👉 Program starts here
+
+---
+
+```cpp
+cout << "Enter number of queens: ";
+cin >> N;
+```
+
+👉 Take input from user
+
+---
+
+## Initialize Board
+
+```cpp
+for (int i = 0; i < N; i++)
+    for (int j = 0; j < N; j++)
+        board[i][j] = 0;
+```
+
+👉 Set all cells to empty
+
+---
+
+## Call Solver
+
+```cpp
+if (solveNQ(0))
+    printSolution();
+else
+    cout << "No solution exists";
+```
+
+👉 Start from row 0
+👉 If solution found → print
+👉 Else → show message
+
+---
+
+```cpp
+return 0;
+```
+
+👉 End of program
+
+---
+
+# 🧠 SIMPLE FLOW (VERY IMPORTANT)
+
+👉 “Program places queens row by row.
+For each position, it checks safety.
+If safe → go forward.
+If not → try next position.
+If stuck → go back (backtracking).”
+
+---
+
+# 🎯 SUPER SHORT VIVA EXPLANATION (REMEMBER)
+
+👉
+**“This program solves N-Queens using backtracking. It places queens row by row and checks column and diagonal constraints using isSafe(). If a placement fails, it backtracks and tries another position.”**
+
+---
+
+# ⚡ If you want next:
+
+I can give you:
+✔ Dry run step-by-step (VERY IMPORTANT 🔥)
+✔ Memory diagram
+✔ Short 5-line answer for last minute
+
+Just tell 👍
+
+
+
+
+
+
+Here are **important viva questions & answers** for your **N-Queens Backtracking code** 👇
+
+---
+
+# 👑 📌 N-Queens Viva Questions & Answers
+
+---
+
+## ❓ 1. What is N-Queens problem?
+
+✔ It is a problem of placing **N queens on an N×N chessboard** such that no two queens attack each other.
+
+---
+
+## ❓ 2. What type of problem is this?
+
+✔ It is a **Constraint Satisfaction Problem (CSP)**
+
+---
+
+## ❓ 3. What technique is used in this code?
+
+✔ **Backtracking**
+
+---
+
+## ❓ 4. What is backtracking?
+
+✔ A technique where:
+
+* Try a solution
+* If it fails → undo (backtrack)
+* Try another possibility
+
+---
+
+## ❓ 5. What constraints are checked?
+
+✔ No two queens:
+
+* In same column
+* In left diagonal
+* In right diagonal
+
+---
+
+## ❓ 6. Why don’t we check rows?
+
+✔ Because we place **one queen per row**
+
+---
+
+## ❓ 7. What does `isSafe()` function do?
+
+✔ It checks whether placing a queen at a given position is valid.
+
+---
+
+## ❓ 8. Why only upper rows are checked in `isSafe()`?
+
+✔ Because queens are placed **row by row from top to bottom**
+
+---
+
+## ❓ 9. What is the role of `solveNQ()`?
+
+✔ It recursively places queens and performs backtracking.
+
+---
+
+## ❓ 10. What is base condition in recursion?
+
+```cpp
+if (row == N)
+```
+
+✔ Means all queens are placed successfully.
+
+---
+
+## ❓ 11. What does `board[row][col] = 1` mean?
+
+✔ A queen is placed at that position.
+
+---
+
+## ❓ 12. Why do we write `board[row][col] = 0`?
+
+✔ To remove the queen during backtracking.
+
+---
+
+## ❓ 13. What happens if no solution exists?
+
+✔ Program prints:
+👉 `"No solution exists"`
+
+---
+
+## ❓ 14. What is time complexity?
+
+✔ Approximately **O(N!)**
+
+---
+
+## ❓ 15. Can this program print multiple solutions?
+
+✔ No, it prints only one solution.
+
+---
+
+## ❓ 16. How to print all solutions?
+
+✔ Remove:
+
+```cpp
+return true;
+```
+
+and continue searching.
+
+---
+
+## ❓ 17. What is the role of the board array?
+
+✔ It represents the chessboard.
+
+---
+
+## ❓ 18. Why use global variables?
+
+✔ So all functions can access the board easily.
+
+---
+
+## ❓ 19. What is backtracking step in code?
+
+```cpp
+board[row][col] = 0;
+```
+
+✔ This removes wrong placement.
+
+---
+
+## ❓ 20. Real-life applications of N-Queens?
+
+✔ Scheduling
+✔ Resource allocation
+✔ Puzzle solving
+✔ AI search problems
+
+---
+
+# 🧠 IMPORTANT CONCEPT QUESTIONS
+
+---
+
+## ❓ 21. Difference between Backtracking and Brute Force?
+
+| Backtracking     | Brute Force             |
+| ---------------- | ----------------------- |
+| Smart search     | Tries all possibilities |
+| Uses constraints | No optimization         |
+| Faster           | Slower                  |
+
+---
+
+## ❓ 22. What is Branch and Bound here?
+
+✔ `isSafe()` acts as **bounding function**
+✔ It avoids invalid paths early
+
+---
+
+## ❓ 23. Why is this efficient?
+
+✔ Because it avoids unnecessary computations using constraints.
+
+---
+
+# 🏆 BEST 1-LINE ANSWER (VERY IMPORTANT)
+
+👉
+**“N-Queens is solved using backtracking where queens are placed row by row and invalid positions are eliminated using constraint checking.”**
+
+---
+
+# ⚡ QUICK REVISION (5 POINTS)
+
+✔ Place queen row by row
+✔ Check column & diagonals
+✔ If safe → move forward
+✔ If not → try next position
+✔ If stuck → backtrack
+
+---
+
+If you want next level prep:
+✔ Dry run explanation (step-by-step 🔥)
+✔ Diagram for viva
+✔ Trick questions external may ask
+
+Just tell 👍

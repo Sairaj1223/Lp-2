@@ -1,0 +1,238 @@
+Here are **important viva questions and answers** for:
+
+# ☁️📌 Salesforce Application using Apex Programming Language
+
+---
+
+# 🧠 Basic Questions
+
+---
+
+## ❓ 1. What is Salesforce?
+
+✔ Salesforce is a **cloud-based CRM (Customer Relationship Management) platform** used to manage customer data, sales, and business processes.
+
+---
+
+## ❓ 2. What is Apex in Salesforce?
+
+✔ Apex is a **strongly typed programming language** used in Salesforce to write backend logic like:
+
+* Triggers
+* Controllers
+* Business logic
+
+👉 It is similar to Java.
+
+---
+
+## ❓ 3. Why do we use Apex?
+
+✔ Used to:
+
+* Automate business processes
+* Handle database operations
+* Create custom logic in Salesforce
+
+---
+
+## ❓ 4. Is Apex frontend or backend?
+
+✔ Apex is **backend language**
+
+---
+
+# ⚙️ Application Questions
+
+---
+
+## ❓ 5. What type of applications can be created in Salesforce using Apex?
+
+✔ Examples:
+
+* Calculator
+* Student Management System
+* Library Management System
+* Email Manager
+* CRUD operations
+
+---
+
+## ❓ 6. What is Salesforce platform?
+
+✔ A **cloud platform (PaaS)** used to build business applications without managing servers.
+
+---
+
+## ❓ 7. What is CRUD in Salesforce?
+
+✔ CRUD means:
+
+* Create
+* Read
+* Update
+* Delete
+
+---
+
+## ❓ 8. What is Apex used for in CRUD?
+
+✔ Apex handles database operations like inserting and updating records.
+
+---
+
+# 💻 Code-Based Questions
+
+---
+
+## ❓ 9. What is Apex class?
+
+✔ A blueprint that contains methods and logic.
+
+---
+
+## ❓ 10. What is a trigger in Salesforce?
+
+✔ A trigger is Apex code that runs automatically when database events occur (insert, update, delete).
+
+---
+
+## ❓ 11. What is SOQL?
+
+✔ Salesforce Object Query Language
+✔ Used to fetch records from Salesforce database.
+
+---
+
+## ❓ 12. Example of SOQL?
+
+```sql id="soql1"
+SELECT Name FROM Student__c
+```
+
+---
+
+# 🧮 Calculator Application (Example Viva)
+
+---
+
+## ❓ 13. What is calculator application in Apex?
+
+✔ A simple program that performs:
+
+* Addition
+* Subtraction
+* Multiplication
+* Division
+
+---
+
+## ❓ 14. Why calculator is used in Apex practical?
+
+✔ To understand:
+
+* Basic logic
+* Methods
+* Input-output handling in Apex
+
+---
+
+# ☁️ Platform Questions
+
+---
+
+## ❓ 15. Is Salesforce SaaS, PaaS or IaaS?
+
+✔ Salesforce is **PaaS (Platform as a Service)**
+
+---
+
+## ❓ 16. What is Salesforce cloud?
+
+✔ It provides cloud services like:
+
+* Sales Cloud
+* Service Cloud
+* Marketing Cloud
+
+---
+
+## ❓ 17. What is Apex governor limits?
+
+✔ Limits imposed by Salesforce to prevent system overload.
+
+---
+
+## ❓ 18. Why governor limits are needed?
+
+✔ To ensure:
+
+* System stability
+* Fair resource usage
+
+---
+
+# 🔧 Tools Questions
+
+---
+
+## ❓ 19. What is Developer Console?
+
+✔ Tool in Salesforce used to:
+
+* Write Apex code
+* Execute anonymous code
+* Debug programs
+
+---
+
+## ❓ 20. What is Execute Anonymous Window?
+
+✔ Used to run Apex code instantly without creating a class.
+
+---
+
+# 🧠 Advanced Viva Questions
+
+---
+
+## ❓ 21. Difference between Apex and Java?
+
+| Apex                     | Java                 |
+| ------------------------ | -------------------- |
+| Runs on Salesforce cloud | Runs on local/server |
+| CRM-specific             | General purpose      |
+| Uses SOQL                | Uses SQL/JDBC        |
+
+---
+
+## ❓ 22. Can Apex be used outside Salesforce?
+
+✔ No, it works only inside Salesforce platform.
+
+---
+
+## ❓ 23. What is Salesforce object?
+
+✔ Like a table in database (e.g., Student, Account, Contact)
+
+---
+
+## ❓ 24. What is custom object?
+
+✔ User-created object in Salesforce (e.g., Student__c)
+
+---
+
+# 🏆 FINAL VIVA ANSWER
+
+👉 “Salesforce is a cloud CRM platform and Apex is its backend programming language used to implement business logic, automation, and database operations like CRUD.”
+
+---
+
+# ⚡ If you want extra help, I can also give:
+
+✔ Calculator Apex code
+✔ Student CRUD project code
+✔ Step-by-step Salesforce setup
+✔ Short notes for exam revision 👍

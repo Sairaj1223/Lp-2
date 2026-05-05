@@ -1,0 +1,287 @@
+Here’s a **clear, viva-ready line-by-line explanation + important Q&A** for your **Greedy Selection Sort code** 👇
+
+---
+
+# 📌 🔍 LINE-BY-LINE EXPLANATION
+
+---
+
+## 🔹 Header + Namespace
+
+```cpp
+#include <iostream>
+using namespace std;
+```
+
+👉 `#include <iostream>`
+
+* Used for input/output (`cin`, `cout`)
+
+👉 `using namespace std;`
+
+* Avoids writing `std::` every time
+
+---
+
+## 🔹 Function Definition
+
+```cpp
+void selectionSort(int arr[], int n) {
+```
+
+👉 Function to perform **selection sort**
+👉 Takes:
+
+* `arr[]` → array
+* `n` → size of array
+
+---
+
+## 🔹 Outer Loop
+
+```cpp
+for (int i = 0; i < n - 1; i++) {
+```
+
+👉 Runs from first element to second last
+👉 Each iteration places one element in correct position
+
+---
+
+## 🔹 Assume Minimum
+
+```cpp
+int minIndex = i;
+```
+
+👉 Assume current element is smallest
+
+---
+
+## 🔹 Inner Loop
+
+```cpp
+for (int j = i + 1; j < n; j++) {
+```
+
+👉 Check remaining unsorted part
+
+---
+
+## 🔹 Find Minimum
+
+```cpp
+if (arr[j] < arr[minIndex]) {
+    minIndex = j;
+}
+```
+
+👉 If smaller element found → update `minIndex`
+
+---
+
+## 🔹 Swap
+
+```cpp
+int temp = arr[i];
+arr[i] = arr[minIndex];
+arr[minIndex] = temp;
+```
+
+👉 Swap smallest element with current position
+👉 Now correct element is placed
+
+---
+
+## 🔹 End Function
+
+```cpp
+}
+```
+
+---
+
+# 🔹 main() Function
+
+```cpp
+int main() {
+```
+
+👉 Program starts here
+
+---
+
+## 🔹 Input Size
+
+```cpp
+int n;
+cout << "Enter number of elements: ";
+cin >> n;
+```
+
+👉 Take number of elements
+
+---
+
+## 🔹 Declare Array
+
+```cpp
+int arr[n];
+```
+
+👉 Create array of size `n`
+
+---
+
+## 🔹 Input Elements
+
+```cpp
+cout << "Enter elements:\n";
+for (int i = 0; i < n; i++)
+    cin >> arr[i];
+```
+
+👉 User enters values
+
+---
+
+## 🔹 Call Function
+
+```cpp
+selectionSort(arr, n);
+```
+
+👉 Sorting is performed
+
+---
+
+## 🔹 Print Output
+
+```cpp
+cout << "Sorted array:\n";
+for (int i = 0; i < n; i++)
+    cout << arr[i] << " ";
+```
+
+👉 Display sorted array
+
+---
+
+## 🔹 End Program
+
+```cpp
+return 0;
+```
+
+👉 Program ends
+
+---
+
+# 🧠 HOW IT WORKS (SIMPLE FLOW)
+
+👉 “At each step, we find the smallest element from unsorted part and place it in correct position.”
+
+---
+
+# 🎯 WHY IT IS GREEDY
+
+👉
+**“Because at each step it chooses the best local option (minimum element) without reconsidering previous choices.”**
+
+---
+
+# 🧠 VIVA QUESTIONS & ANSWERS
+
+---
+
+## ❓ 1. What is Selection Sort?
+
+✔ A sorting algorithm that repeatedly selects the minimum element.
+
+---
+
+## ❓ 2. Why is it greedy?
+
+✔ Because it makes a **locally optimal choice (minimum element)** at each step.
+
+---
+
+## ❓ 3. What is time complexity?
+
+✔ O(n²)
+
+---
+
+## ❓ 4. What is space complexity?
+
+✔ O(1)
+
+---
+
+## ❓ 5. Is it stable?
+
+✔ ❌ No
+
+---
+
+## ❓ 6. How many swaps are done?
+
+✔ At most **n-1 swaps**
+
+---
+
+## ❓ 7. What is minIndex?
+
+✔ Index of smallest element
+
+---
+
+## ❓ 8. Why inner loop starts from i+1?
+
+✔ Because first part is already sorted
+
+---
+
+## ❓ 9. Advantage?
+
+✔ Simple and fewer swaps
+
+---
+
+## ❓ 10. Disadvantage?
+
+✔ Slow for large datasets
+
+---
+
+## ❓ 11. Difference from Bubble Sort?
+
+| Selection Sort | Bubble Sort    |
+| -------------- | -------------- |
+| Finds minimum  | Swaps adjacent |
+| Less swaps     | More swaps     |
+
+---
+
+## ❓ 12. Real-life use?
+
+✔ Small datasets
+✔ Embedded systems
+
+---
+
+# 🏆 FINAL VIVA LINE (IMPORTANT)
+
+👉
+**“Selection sort uses greedy approach by selecting the smallest element at each step and placing it in correct position.”**
+
+---
+
+# ⚡ If you want extra boost:
+
+I can give:
+✔ Dry run (step-by-step example 🔥)
+✔ Diagram explanation
+✔ Better greedy algorithm (Dijkstra / Prim)
+
+Just tell 👍

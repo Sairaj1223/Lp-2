@@ -1,0 +1,382 @@
+Below is a **clear, exam-ready breakdown** of your BFS + DFS program + **likely viva questions with answers**.
+
+---
+
+# 📚 1. Header Files Explanation
+
+```cpp
+#include <iostream>
+```
+
+✔ Used for input/output
+✔ `cin`, `cout`
+
+---
+
+```cpp
+#include <map>
+```
+
+✔ Stores graph as key-value pairs
+✔ Example:
+
+```
+A → B, C
+B → A, D
+```
+
+---
+
+```cpp
+#include <vector>
+```
+
+✔ Dynamic array
+✔ Used to store neighbors of each node
+
+---
+
+```cpp
+#include <queue>
+```
+
+✔ Used in BFS
+✔ Works on FIFO (First In First Out)
+
+---
+
+```cpp
+#include <set>
+```
+
+✔ Stores visited nodes
+✔ Automatically avoids duplicates
+
+---
+
+# 🧠 2. Global Variables
+
+```cpp
+map<string, vector<string>> adj;
+```
+
+✔ Graph representation (Adjacency List)
+✔ Example:
+
+```
+adj["A"] = {B, C}
+```
+
+---
+
+```cpp
+set<string> visited;
+```
+
+✔ Keeps track of visited nodes
+✔ Prevents revisiting nodes in BFS/DFS
+
+---
+
+# 🚶 3. BFS FUNCTION (Breadth First Search)
+
+```cpp
+void BFS(string start)
+```
+
+✔ Function starts BFS from given node
+
+---
+
+```cpp
+queue<string> q;
+```
+
+✔ Queue used for BFS traversal
+
+---
+
+```cpp
+q.push(start);
+visited.insert(start);
+```
+
+✔ Start node added to queue
+✔ Marked as visited
+
+---
+
+```cpp
+while (!q.empty())
+```
+
+✔ Run until queue becomes empty
+
+---
+
+```cpp
+string node = q.front();
+q.pop();
+```
+
+✔ Take front node
+✔ Remove it from queue
+
+---
+
+```cpp
+cout << node << " ";
+```
+
+✔ Print current node
+
+---
+
+```cpp
+for (string neighbor : adj[node])
+```
+
+✔ Loop through all connected nodes
+
+---
+
+```cpp
+if (visited.find(neighbor) == visited.end())
+```
+
+✔ Check if not visited
+
+---
+
+```cpp
+visited.insert(neighbor);
+q.push(neighbor);
+```
+
+✔ Mark visited
+✔ Add to queue
+
+---
+
+# 🌲 4. DFS FUNCTION (Depth First Search)
+
+```cpp
+void DFS(string node)
+```
+
+✔ Recursive function
+
+---
+
+```cpp
+visited.insert(node);
+cout << node << " ";
+```
+
+✔ Mark visited
+✔ Print node
+
+---
+
+```cpp
+for (string neighbor : adj[node])
+```
+
+✔ Explore all neighbors
+
+---
+
+```cpp
+if (visited.find(neighbor) == visited.end())
+DFS(neighbor);
+```
+
+✔ Recursive call (go deeper)
+
+---
+
+# 🧩 5. MAIN FUNCTION
+
+---
+
+```cpp
+int v, e;
+```
+
+✔ v = number of vertices
+✔ e = number of edges
+
+---
+
+```cpp
+cin >> v;
+```
+
+✔ Input vertices count
+
+---
+
+```cpp
+vector<string> vertices(v);
+```
+
+✔ Store all vertices (like A, B, %, 1)
+
+---
+
+```cpp
+cin >> vertices[i];
+```
+
+✔ Take vertex names from user
+
+---
+
+```cpp
+cin >> e;
+```
+
+✔ Input number of edges
+
+---
+
+```cpp
+string u, vtx;
+cin >> u >> vtx;
+```
+
+✔ Read edge (u → vtx)
+
+---
+
+```cpp
+adj[u].push_back(vtx);
+adj[vtx].push_back(u);
+```
+
+✔ Undirected graph (both directions stored)
+
+---
+
+# 🚀 BFS Execution
+
+```cpp
+cin >> start;
+visited.clear();
+BFS(start);
+```
+
+✔ Take start node
+✔ Clear visited
+✔ Run BFS
+
+---
+
+# 🌲 DFS Execution
+
+```cpp
+visited.clear();
+DFS(start);
+```
+
+✔ Reset visited
+✔ Run DFS
+
+---
+
+# 📌 HOW PROGRAM WORKS (SIMPLE)
+
+1. User enters vertices
+2. User enters edges
+3. Graph is stored in adjacency list
+4. BFS uses queue
+5. DFS uses recursion
+6. Visited set avoids repetition
+
+---
+
+# 🎯 VIVA QUESTIONS + ANSWERS
+
+---
+
+## ❓ 1. What is BFS?
+
+✔ BFS is a traversal technique that visits nodes level by level using a queue.
+
+---
+
+## ❓ 2. What is DFS?
+
+✔ DFS explores nodes deeply using recursion or stack.
+
+---
+
+## ❓ 3. Why do we use set for visited?
+
+✔ To avoid visiting same node again and prevent infinite loops.
+
+---
+
+## ❓ 4. Why adjacency list is used?
+
+✔ It is memory efficient for sparse graphs.
+
+---
+
+## ❓ 5. Difference between BFS and DFS?
+
+| BFS           | DFS         |
+| ------------- | ----------- |
+| Queue         | Recursion   |
+| Level order   | Depth order |
+| Shortest path | Exploration |
+
+---
+
+## ❓ 6. Why queue is used in BFS?
+
+✔ Because BFS follows FIFO order.
+
+---
+
+## ❓ 7. Why recursion is used in DFS?
+
+✔ Because DFS explores deeper paths before backtracking.
+
+---
+
+## ❓ 8. Can this graph handle symbols like % or @?
+
+✔ Yes, because we used `string` type.
+
+---
+
+## ❓ 9. What is adjacency list?
+
+✔ A way to represent graph where each node stores list of neighbors.
+
+---
+
+## ❓ 10. Is this graph directed or undirected?
+
+✔ Undirected because:
+
+```
+adj[u].push_back(vtx);
+adj[vtx].push_back(u);
+```
+
+---
+
+11.
+❓ “Where is stack in your DFS?”
+
+👉 Answer:
+
+“DFS uses recursion, and recursion internally uses the system call stack, which behaves like a stack data structure.”
+
+# 🏆 FINAL EXAM LINE
+
+👉 “This program implements BFS and DFS traversal of an undirected graph using adjacency list representation with string-based vertices.”
+
+---

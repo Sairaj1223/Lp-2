@@ -1,0 +1,28 @@
+git clone https://github.com/Sairaj1223/Tic-Tac-Toe.git
+cd Tic-Tac-Toe
+ls
+
+
+nano main.py  = from flask import Flask, request
+
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return "App is running on Google Cloud App Engine!"
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=8080)
+
+
+nano app.yaml  =   runtime: python312
+entrypoint: gunicorn -b :$PORT main:app
+
+
+cat requirements.txt =   Flask==3.0.0
+gunicorn==21.2.0
+
+
+
+gcloud app deploy --quiet
+gcloud app browse

@@ -1,0 +1,48 @@
+salesforce acc
+sairajsaste022@gmail.com
+Sairaj*2312
+
+
+
+class Calculator
+public class Calculator {
+
+    public static Integer add(Integer a, Integer b) {
+        return a + b;
+    }
+
+    public static Integer subtract(Integer a, Integer b) {
+        return a - b;
+    }
+
+    public static Integer multiply(Integer a, Integer b) {
+        return a * b;
+    }
+
+    public static Double divide(Integer a, Integer b) {
+        if (b == 0) {
+            System.debug('Cannot divide by zero');
+            return null;
+        }
+        return (Double)a / b;
+    }
+}
+
+
+
+
+
+
+Apex Code
+Integer a = 10;
+Integer b = 5;
+
+System.debug('Addition: ' + Calculator.add(a, b));
+System.debug('Subtraction: ' + Calculator.subtract(a, b));
+System.debug('Multiplication: ' + Calculator.multiply(a, b));
+System.debug('Division: ' + Calculator.divide(a, b));
+
+
+
+
+for output search for USER_DEBUG

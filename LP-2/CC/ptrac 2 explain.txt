@@ -1,0 +1,241 @@
+Here are **important viva questions and answers** for:
+
+# ☁️ 📌 Installation and Configuration of Google App Engine
+
+---
+
+# 🧠 Basic Questions
+
+---
+
+## ❓ 1. What is Google App Engine?
+
+✔ Google App Engine (GAE) is a **Platform as a Service (PaaS)** provided by Google Cloud that allows you to deploy and run applications without managing servers.
+
+---
+
+## ❓ 2. What is the use of Google App Engine?
+
+✔ It is used to:
+
+* Deploy web applications
+* Automatically scale applications
+* Manage backend services
+* Host APIs and websites
+
+---
+
+## ❓ 3. What type of cloud service is App Engine?
+
+✔ It is **PaaS (Platform as a Service)**
+
+---
+
+## ❓ 4. What are the requirements to use Google App Engine?
+
+✔ You need:
+
+* Google Cloud account
+* Billing enabled project
+* Google Cloud SDK (gcloud CLI)
+* Python/Java/Node.js app
+
+---
+
+# ⚙️ Installation & Setup Questions
+
+---
+
+## ❓ 5. What is Google Cloud SDK?
+
+✔ A command-line tool (`gcloud`) used to manage Google Cloud services.
+
+---
+
+## ❓ 6. How do you install Google Cloud SDK?
+
+✔ Steps:
+
+1. Download from Google Cloud website
+2. Install on system
+3. Run:
+
+```bash
+gcloud init
+```
+
+---
+
+## ❓ 7. What does `gcloud init` do?
+
+✔ It:
+
+* Logs into Google account
+* Selects project
+* Configures default settings
+
+---
+
+## ❓ 8. How do you check active project?
+
+```bash
+gcloud config list
+```
+
+✔ Shows current account and project
+
+---
+
+## ❓ 9. How to enable App Engine in project?
+
+```bash
+gcloud services enable appengine.googleapis.com
+```
+
+---
+
+## ❓ 10. Why is billing required?
+
+✔ App Engine needs billing to:
+
+* Allocate resources
+* Run applications in cloud
+
+---
+
+# 🚀 Deployment Questions
+
+---
+
+## ❓ 11. What is app.yaml?
+
+✔ Configuration file that defines:
+
+* Runtime (python, java, etc.)
+* Entry point
+* Scaling rules
+
+---
+
+## ❓ 12. Example app.yaml?
+
+```yaml
+runtime: python312
+entrypoint: gunicorn -b :$PORT main:app
+```
+
+---
+
+## ❓ 13. What is deployment command?
+
+```bash
+gcloud app deploy
+```
+
+✔ Uploads application to Google Cloud
+
+---
+
+## ❓ 14. What is `gcloud app browse`?
+
+✔ Opens deployed application in browser
+
+---
+
+## ❓ 15. What happens during deployment?
+
+✔ Steps:
+
+1. Upload code
+2. Build application
+3. Create service version
+4. Deploy to cloud
+
+---
+
+# ⚠️ Error & Troubleshooting Questions
+
+---
+
+## ❓ 16. Why do we get “billing not enabled” error?
+
+✔ Because project does not have an active billing account linked.
+
+---
+
+## ❓ 17. Why does deployment fail with runtime error?
+
+✔ Because:
+
+* Unsupported Python version
+* Missing dependencies
+* Incorrect app.yaml
+
+---
+
+## ❓ 18. What is service version in App Engine?
+
+✔ Each deployment creates a **version of application**
+
+---
+
+## ❓ 19. What is service in App Engine?
+
+✔ A logical component of app (e.g., default web service)
+
+---
+
+# 🌐 Concept Questions
+
+---
+
+## ❓ 20. What is scalability in App Engine?
+
+✔ Automatically increases or decreases resources based on traffic.
+
+---
+
+## ❓ 21. What is difference between App Engine and EC2?
+
+| App Engine           | EC2                 |
+| -------------------- | ------------------- |
+| PaaS                 | IaaS                |
+| No server management | Full server control |
+| Auto scaling         | Manual scaling      |
+
+---
+
+## ❓ 22. What is standard environment?
+
+✔ Predefined runtime environment managed by Google
+
+---
+
+## ❓ 23. What is flexible environment?
+
+✔ Custom runtime using Docker containers
+
+---
+
+## ❓ 24. Why use App Engine?
+
+✔ Because it:
+
+* Reduces server management
+* Auto-scales
+* Easy deployment
+* Secure infrastructure
+
+---
+
+# 🏆 FINAL VIVA ANSWER
+
+👉 “Google App Engine is a PaaS cloud service that allows developers to deploy scalable web applications without managing infrastructure using simple deployment commands like gcloud app deploy.”
+
+---
+
+If you want, I can also give:
+✔ Step-by-step practical write-up
+✔ Common errors + fixes sheet
+✔ 1-page revision notes
+✔ Short answer sheet for exam 👍

@@ -1,0 +1,88 @@
+#include <iostream>
+#include <map>
+#include <vector>
+#include <queue>
+#include <set>
+using namespace std;
+
+map<string, vector<string>> adj;
+set<string> visited;
+
+// ---------------- BFS ----------------
+void BFS(string start) {
+    queue<string> q;
+    q.push(start);
+    visited.insert(start);
+
+    cout << "\nBFS Traversal: ";
+
+    while (!q.empty()) {
+        string node = q.front();
+        q.pop();
+
+        cout << node << " ";
+
+        for (string neighbor : adj[node]) {
+            if (visited.find(neighbor) == visited.end()) {
+                visited.insert(neighbor);
+                q.push(neighbor);
+            }
+        }
+    }
+}
+
+// ---------------- DFS ----------------
+void DFS(string node) {
+    visited.insert(node);
+    cout << node << " ";
+
+    for (string neighbor : adj[node]) {
+        if (visited.find(neighbor) == visited.end()) {
+            DFS(neighbor);
+        }
+    }
+}
+
+int main() {
+    int v, e;
+    cout << "Enter number of vertices: ";
+    cin >> v;
+
+    cout << "Enter vertices:\n";
+    vector<string> vertices(v);
+    for (int i = 0; i < v; i++) {
+        cin >> vertices[i];
+    }
+
+    cout << "Enter number of edges: ";
+    cin >> e;
+
+    cout << "Enter edges (u v):\n";
+    for (int i = 0; i < e; i++) {
+        string u, vtx;
+        cin >> u >> vtx;
+
+        adj[u].push_back(vtx);
+        adj[vtx].push_back(u); // undirected
+    }
+
+    string start;
+
+    // BFS
+    cout << "Enter BFS start vertex: ";
+    cin >> start;
+
+    visited.clear();
+    BFS(start);
+
+    // DFS
+    cout << "\nEnter DFS start vertex: ";
+    cin >> start;
+
+    visited.clear();
+
+    cout << "DFS Traversal: ";
+    DFS(start);
+
+    return 0;
+}

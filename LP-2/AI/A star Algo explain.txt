@@ -1,0 +1,467 @@
+Below is a **clear, exam-ready line-by-line explanation** of your **A* Search Algorithm (AI Pathfinding in Maze)** + **important viva questions & answers**.
+
+---
+
+# 📚 1. Header Files Explanation
+
+```cpp id="h1"
+#include <iostream>
+```
+
+✔ Used for input/output
+✔ `cin`, `cout`
+
+---
+
+```cpp id="h2"
+#include <vector>
+```
+
+✔ Dynamic arrays
+✔ Used to create maze grid, visited matrix, parent tracking
+
+---
+
+```cpp id="h3"
+#include <queue>
+```
+
+✔ Used for **priority queue (A* open list)**
+✔ Helps select best node (lowest cost first)
+
+---
+
+```cpp id="h4"
+#include <cmath>
+```
+
+✔ Used for mathematical functions
+✔ Here used for `abs()` in heuristic
+
+---
+
+# 🧠 2. Structure Definition (Node)
+
+```cpp id="n1"
+struct Node {
+    int x, y;
+    int g, h;
+```
+
+✔ Represents a cell in maze
+✔ `x, y` → position
+✔ `g` → cost from start
+✔ `h` → heuristic (estimated cost to goal)
+
+---
+
+```cpp id="n2"
+int f() const {
+    return g + h;
+}
+```
+
+✔ A* formula:
+
+```text id="f1"
+f(n) = g(n) + h(n)
+```
+
+✔ Lower f = better path
+
+---
+
+# ⚖️ 3. Priority Queue Comparator
+
+```cpp id="c1"
+struct compare {
+    bool operator()(Node a, Node b) {
+        return a.f() > b.f();
+    }
+};
+```
+
+✔ Makes **min-heap behavior**
+✔ Node with smallest `f()` comes first
+
+👉 This is core of A* algorithm
+
+---
+
+# 📏 4. Heuristic Function
+
+```cpp id="hfunc"
+int heuristic(int x1, int y1, int x2, int y2) {
+    return abs(x1 - x2) + abs(y1 - y2);
+}
+```
+
+✔ Manhattan Distance
+✔ Estimates distance from current to goal
+
+---
+
+# 🧩 5. MAIN FUNCTION
+
+---
+
+## 📌 Input Grid Size
+
+```cpp id="m1"
+int n, m;
+cin >> n >> m;
+```
+
+✔ n = rows
+✔ m = columns
+
+---
+
+## 🗺️ Maze Creation
+
+```cpp id="m2"
+vector<vector<int>> maze(n, vector<int>(m));
+```
+
+✔ 2D grid
+✔ 0 = free cell
+✔ 1 = blocked cell
+
+---
+
+## 📥 Input Maze
+
+```cpp id="m3"
+cin >> maze[i][j];
+```
+
+✔ User enters grid values
+
+---
+
+## 🚀 Start & Goal
+
+```cpp id="m4"
+int sx, sy, gx, gy;
+```
+
+✔ Start coordinates
+✔ Goal coordinates
+
+---
+
+```cpp id="m5"
+cin >> sx >> sy;
+cin >> gx >> gy;
+```
+
+---
+
+# ⚙️ 6. A* DATA STRUCTURES
+
+---
+
+## 🔥 Open List (Priority Queue)
+
+```cpp id="p1"
+priority_queue<Node, vector<Node>, compare> open;
+```
+
+✔ Stores nodes to explore
+✔ Always picks lowest f(n)
+
+---
+
+## ✅ Visited Matrix
+
+```cpp id="v1"
+vector<vector<bool>> visited(n, vector<bool>(m, false));
+```
+
+✔ Prevents revisiting nodes
+
+---
+
+## 🔗 Parent Tracking
+
+```cpp id="p2"
+vector<vector<pair<int,int>>> parent(n, vector<pair<int,int>>(m, {-1,-1}));
+```
+
+✔ Used to reconstruct final path
+
+---
+
+## 🚀 Push Start Node
+
+```cpp id="p3"
+open.push({sx, sy, 0, heuristic(sx, sy, gx, gy)});
+```
+
+✔ g = 0 (start)
+✔ h = estimated distance
+
+---
+
+# ➕ 7. Movement Directions
+
+```cpp id="d1"
+int dx[] = {-1, 1, 0, 0};
+int dy[] = {0, 0, -1, 1};
+```
+
+✔ Up, Down, Left, Right moves
+
+---
+
+# 🔁 8. Main A* Loop
+
+```cpp id="l1"
+while (!open.empty())
+```
+
+✔ Continue until all nodes explored
+
+---
+
+```cpp id="l2"
+Node curr = open.top();
+open.pop();
+```
+
+✔ Get best node (lowest f value)
+
+---
+
+```cpp id="l3"
+int x = curr.x;
+int y = curr.y;
+```
+
+✔ Current position
+
+---
+
+```cpp id="l4"
+if (visited[x][y]) continue;
+visited[x][y] = true;
+```
+
+✔ Skip if already visited
+
+---
+
+# 🎯 9. Goal Check
+
+```cpp id="g1"
+if (x == gx && y == gy)
+```
+
+✔ If goal reached → stop search
+
+---
+
+# 🧭 10. Path Reconstruction
+
+```cpp id="r1"
+while (!(x == sx && y == sy))
+```
+
+✔ Move backward from goal to start using parent
+
+---
+
+```cpp id="r2"
+path.push_back({x,y});
+```
+
+✔ Store path nodes
+
+---
+
+```cpp id="r3"
+auto p = parent[x][y];
+x = p.first;
+y = p.second;
+```
+
+✔ Move to previous node
+
+---
+
+```cpp id="r4"
+path.push_back({sx,sy});
+```
+
+✔ Add start node
+
+---
+
+```cpp id="r5"
+print path
+```
+
+✔ Prints final shortest path
+
+---
+
+# 🧭 11. Neighbor Exploration
+
+```cpp id="n3"
+for (int i = 0; i < 4; i++)
+```
+
+✔ Check 4 directions
+
+---
+
+```cpp id="n4"
+int nx = x + dx[i];
+int ny = y + dy[i];
+```
+
+✔ New position
+
+---
+
+## ✔ Valid Move Check
+
+```cpp id="n5"
+if (nx >= 0 && ny >= 0 && nx < n && ny < m &&
+    maze[nx][ny] == 0 && !visited[nx][ny])
+```
+
+✔ Inside grid
+✔ Not blocked
+✔ Not visited
+
+---
+
+## 🔗 Update Parent
+
+```cpp id="n6"
+parent[nx][ny] = {x,y};
+```
+
+✔ Store where we came from
+
+---
+
+## 📥 Push New Node
+
+```cpp id="n7"
+open.push({nx, ny,
+           curr.g + 1,
+           heuristic(nx, ny, gx, gy)});
+```
+
+✔ g = cost so far
+✔ h = estimated cost
+✔ Add to priority queue
+
+---
+
+# ❌ 12. No Path Case
+
+```cpp id="end1"
+cout << "No path found";
+```
+
+✔ If goal unreachable
+
+---
+
+# 🚀 SAMPLE OUTPUT (Your Input)
+
+Path found:
+
+```text id="out1"
+(0,0) (0,1) (0,2) (1,2) (2,2) (2,3) (3,3)
+```
+
+---
+
+# 🧠 VIVA QUESTIONS & ANSWERS
+
+---
+
+## ❓ 1. What is A* algorithm?
+
+✔ A search algorithm that finds the shortest path using:
+
+```text
+f(n) = g(n) + h(n)
+```
+
+---
+
+## ❓ 2. What is g(n)?
+
+✔ Cost from start to current node
+
+---
+
+## ❓ 3. What is h(n)?
+
+✔ Estimated cost from current node to goal
+
+---
+
+## ❓ 4. Why priority queue is used?
+
+✔ To always select node with lowest f(n)
+
+---
+
+## ❓ 5. Why heuristic is Manhattan distance?
+
+✔ Because movement is in grid (no diagonal moves)
+
+---
+
+## ❓ 6. Difference between BFS and A*?
+
+| BFS          | A*             |
+| ------------ | -------------- |
+| Uninformed   | Informed       |
+| No heuristic | Uses heuristic |
+| Explores all | Optimized path |
+
+---
+
+## ❓ 7. Why visited array used?
+
+✔ To avoid repeated processing of same node
+
+---
+
+## ❓ 8. What is parent array used for?
+
+✔ To reconstruct final shortest path
+
+---
+
+## ❓ 9. Is A* optimal?
+
+✔ Yes, if heuristic is admissible
+
+---
+
+## ❓ 10. Real-life applications?
+
+✔ Google Maps
+✔ Robot navigation
+✔ Games (NPC pathfinding)
+
+---
+
+# 🏆 FINAL EXAM LINE
+
+👉 “A* search algorithm is an informed search technique that finds the shortest path using cost function f(n) = g(n) + h(n) where g is actual cost and h is heuristic estimate.”
+
+---
+
+If you want, I can also give:
+✔ Dry run of this maze step-by-step
+✔ Graphical path visualization
+✔ Short viva revision sheet 👍
